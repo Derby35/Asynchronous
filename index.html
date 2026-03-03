@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Pokemon Team Builder</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="page">
+    <section class="card">
+      <h1 class="title">Pokemon Team Builder</h1>
+
+      <div class="row">
+        <label class="label" for="pokemonInput">Name or ID</label>
+        <div class="search">
+          <input id="pokemonInput" class="input" type="text" placeholder="e.g. snorlax or 143" />
+          <button id="findBtn" class="btn" type="button">Find</button>
+        </div>
+        <p id="status" class="status" aria-live="polite"></p>
+      </div>
+
+      <div class="preview">
+        <div class="spriteWrap">
+          <img id="pokemonImage" class="sprite" alt="Pokemon sprite" />
+        </div>
+
+        <div class="audioWrap">
+          <audio id="pokemonSound" controls></audio>
+          <p class="hint">If audio doesn’t play, try another Pokémon (some entries may not have a cry).</p>
+        </div>
+
+        <div class="moves">
+          <div class="movesGrid">
+            <div class="moveCol">
+              <select id="move1" class="select"></select>
+              <select id="move3" class="select"></select>
+            </div>
+            <div class="moveCol">
+              <select id="move2" class="select"></select>
+              <select id="move4" class="select"></select>
+            </div>
+          </div>
+
+          <button id="addBtn" class="btn btnSecondary" type="button" disabled>Add to Team</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 class="subtitle">Team</h2>
+      <div id="team" class="team"></div>
+      <div class="teamActions">
+        <button id="clearBtn" class="btn btnDanger" type="button">Clear Team</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
