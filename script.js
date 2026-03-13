@@ -1,8 +1,3 @@
-// ------------------------------
-// Pokemon Team Builder (No Frameworks)
-// Uses fetch() + PokeAPI
-// Includes caching to reduce API calls
-// ------------------------------
 
 const API_BASE = "https://pokeapi.co/api/v2/pokemon/";
 
@@ -23,13 +18,13 @@ const els = {
 
 let currentPokemon = null;
 
-// In-memory cache (fast)
+// In-memory cache 
 const memoryCache = new Map();
 
-// localStorage cache (persists on refresh)
+// localStorage cache 
 const LS_KEY = "pokeCache_v1";
 
-// Load localStorage cache into an object
+// Load cache into an object
 function readLocalCache() {
   try {
     const raw = localStorage.getItem(LS_KEY);
@@ -81,8 +76,6 @@ function populateMoveSelect(selectEl, moveNames) {
     selectEl.appendChild(buildOption(name));
   }
 }
-
-// pick up to N moves to keep the dropdown usable
 function getMoveNames(pokemonData, max = 60) {
   const names = (pokemonData.moves || []).map(m => m?.move?.name).filter(Boolean);
   // Keep stable ordering from API but limit size
@@ -90,7 +83,7 @@ function getMoveNames(pokemonData, max = 60) {
 }
 
 function getPokemonImage(pokemonData) {
-  // Prefer front_default. Fallback to other sprite locations if missing.
+  // Prefer front default. 
   const s = pokemonData.sprites || {};
   return (
     s.front_default ||
@@ -101,7 +94,7 @@ function getPokemonImage(pokemonData) {
 }
 
 function getPokemonCry(pokemonData) {
-  // Newer PokeAPI includes cries.latest
+  // Newer PokeAPI 
   const cries = pokemonData.cries || {};
   return cries.latest || cries.legacy || "";
 }
@@ -142,17 +135,17 @@ async function fetchPokemon(nameOrId) {
   const key = normalizeInput(nameOrId);
   if (!key) return null;
 
-  // 1) memory cache
+  //  memory cache
   if (memoryCache.has(key)) return memoryCache.get(key);
 
-  // 2) localStorage cache
+  //  localStorage cache
   const localCache = readLocalCache();
   if (localCache[key]) {
     memoryCache.set(key, localCache[key]);
     return localCache[key];
   }
 
-  // 3) network
+  //  network
   const url = API_BASE + encodeURIComponent(key);
   const res = await fetch(url);
 
@@ -249,8 +242,6 @@ function clearTeam() {
 els.findBtn.addEventListener("click", findPokemon);
 els.addBtn.addEventListener("click", addToTeam);
 els.clearBtn.addEventListener("click", clearTeam);
-
-// Nice UX: press Enter in the input to search
 els.input.addEventListener("keydown", (e) => {
   if (e.key === "Enter") findPokemon();
 });
